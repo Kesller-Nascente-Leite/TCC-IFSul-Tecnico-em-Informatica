@@ -1,0 +1,47 @@
+{
+  "menuItems": [
+    {
+      "id": 1,
+      "label": "Visão Geral",
+      "path": "/student/dashboard",
+      "icon": "Home"
+    },
+    {
+      "id":2,
+      "label":"Buscar por Cursos",
+      "path":"/student/available-courses" ,
+      "icon": "Book"
+    },
+    {
+      "id": 3,
+      "label": "Meus Cursos",
+      "path": "/student/my-courses",
+      "icon": "BookOpen"
+    },
+    {
+      "id": 4,
+      "label": "Tarefas & Prazos",
+      "path": "/student/tasks",
+      "icon": "CheckSquare"
+    },
+    {
+      "id": 5,
+      "label": "Cronograma",
+      "path": "/student/schedule",
+      "icon": "Calendar"
+    },
+    { "id": 6, "label": "Pomodoro", "path": "/student/focus", "icon": "Timer" },
+    {
+      "id": 7,
+      "label": "Desempenho",
+      "path": "/student/analytics",
+      "icon": "BarChart2"
+    },
+    {
+      "id": 8,
+      "label": "Tutor IA",
+      "path": "/student/tutor",
+      "icon": "Bot"
+    }
+  ]
+}

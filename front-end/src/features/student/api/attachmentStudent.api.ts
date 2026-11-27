@@ -1,0 +1,32 @@
+import { api } from "@/shared/api/http";
+import type { AxiosResponse } from "axios";
+import type { AttachmentDTO } from "@/shared/types/AttachmentDTO";
+
+export const AttachmentStudentApi = {
+  async downloadFile(attachmentId: number, fileName: string): Promise<void> {
+    const response = await api.get(
+      `/attachments/${attachmentId}/download`,
+      {
+        responseType: "blob",
+      },
+    );
+    const url = window.URL.createObjectURL(new Blob([response.data]));
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", fileName);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(url);
+  },
+
+  async getById(attachmentId: number): Promise<AxiosResponse<AttachmentDTO>> {
+    return await api.get(`/student/attachments/${attachmentId}`);
+  },
+
+  async listByLesson(
+    lessonId: number,
+  ): Promise<AxiosResponse<AttachmentDTO[]>> {
+    return await api.get(`/student/lessons/${lessonId}/attachments`);
+  },
+};

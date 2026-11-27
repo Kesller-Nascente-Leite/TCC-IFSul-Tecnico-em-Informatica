@@ -1,0 +1,29 @@
+package com.meutcc.backend.study;
+
+import com.meutcc.backend.common.model.BaseEntity;
+import com.meutcc.backend.student.Student;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "tb_study_session")
+@NoArgsConstructor
+@AllArgsConstructor
+@Getter
+@Setter
+public class StudySession extends BaseEntity {
+    //Essa tabela serve para ver o quanto o aluno fez o curso, utilização futura:criar graficos e mostrar estastistica
+
+    @ManyToOne
+    @JoinColumn(name = "student_id")
+    private Student student;
+
+
+    private LocalDateTime startTime;
+    private LocalDateTime endTime;
+
+    @Column(columnDefinition = "TEXT")
+    private String notes;
+}

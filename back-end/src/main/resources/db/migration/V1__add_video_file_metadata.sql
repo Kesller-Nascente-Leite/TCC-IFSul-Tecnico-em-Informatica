@@ -1,0 +1,4 @@
+ALTER TABLE tb_videos
+    ADD COLUMN IF NOT EXISTS file_name TEXT,
+    ADD COLUMN IF NOT EXISTS mime_type VARCHAR(255),
+    ADD COLUMN IF NOT EXISTS duration_seconds BIGINT;
